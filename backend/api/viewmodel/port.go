@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mirza-simsek/net-scope/backend/common/service"
+	"github.com/mirza-simsek/net-scope/backend/common/model"
 )
 
 type PortCheckRequest struct {
@@ -16,16 +16,16 @@ type PortCheckRequest struct {
 
 func (r PortCheckRequest) Validate() error {
 	if strings.TrimSpace(r.Target) == "" {
-		return errors.New("target is required")
+		return errors.New("hedef zorunludur")
 	}
 	if r.Port < 1 || r.Port > 65535 {
-		return errors.New("port must be between 1 and 65535")
+		return errors.New("port 1 ile 65535 arasında olmalıdır")
 	}
 	return nil
 }
 
-func (r PortCheckRequest) ToServiceInput() service.PortCheckInput {
-	return service.PortCheckInput{
+func (r PortCheckRequest) ToServiceInput() model.PortCheckInput {
+	return model.PortCheckInput{
 		Target:    r.Target,
 		Port:      r.Port,
 		TimeoutMs: r.TimeoutMs,
@@ -42,7 +42,7 @@ type PortCheckResponse struct {
 	CheckedAt  string `json:"checkedAt"`
 }
 
-func NewPortCheckResponse(result service.PortCheckResult) PortCheckResponse {
+func NewPortCheckResponse(result model.PortCheckResult) PortCheckResponse {
 	return PortCheckResponse{
 		Success:    true,
 		Target:     result.Target,

@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+!infra/.env.production.example
 
 backend/bin/
 backend/tmp/
@@ -10,3 +11,6 @@ frontend/dist/
 frontend/node_modules/
 frontend/.vite/
 frontend/*.local
+
+*.key
+*.pem

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arka Plan Desen Seçenekleri</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      height: 100vh;
+      color: #334155;
+    }
+    
+    .panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      background-color: #f8fafc; /* Temel açık tema rengimiz */
+    }
+
+    .title {
+      background: white;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      z-index: 10;
+      font-weight: 600;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Option 1: Noktalı Izgara (Dot Grid) */
+    .pattern-1 {
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Option 2: Kareli Defter / Ağ Izgarası (Graph Paper) */
+    .pattern-2 {
+      background-image: 
+        linear-gradient(to right, #f1f5f9 1px, transparent 1px),
+        linear-gradient(to bottom, #f1f5f9 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Option 3: Çok Hafif Çapraz Çizgiler (Subtle Diagonal) */
+    .pattern-3 {
+      background-image: repeating-linear-gradient(
+        45deg,
+        #f1f5f9,
+        #f1f5f9 2px,
+        transparent 2px,
+        transparent 12px
+      );
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="panel pattern-1">
+    <div class="title">Seçenek 1: Noktalı Izgara (Dot Grid)<br><span style="font-size: 0.8em; font-weight: 400; color: #64748b">Modern, çok hafif ve donanım/ağ hissi verir.</span></div>
+  </div>
+
+  <div class="panel pattern-2">
+    <div class="title">Seçenek 2: Kare Izgara (Graph Paper)<br><span style="font-size: 0.8em; font-weight: 400; color: #64748b">Teknik ve kurumsal yapı hissiyatı verir.</span></div>
+  </div>
+
+  <div class="panel pattern-3">
+    <div class="title">Seçenek 3: Çapraz Çizgiler (Diagonal)<br><span style="font-size: 0.8em; font-weight: 400; color: #64748b">Daha dinamik ve dokulu bir yüzey sunar.</span></div>
+  </div>
+
+</body>
+</html>

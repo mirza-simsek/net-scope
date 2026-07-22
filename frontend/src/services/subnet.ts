@@ -54,7 +54,7 @@ export function formatNumber(value: number): string {
 
 function validateCidr(cidr: number) {
   if (!Number.isInteger(cidr) || cidr < 0 || cidr > 32) {
-    throw new Error('CIDR must be between 0 and 32')
+    throw new Error('CIDR 0 ile 32 arasında olmalıdır')
   }
 }
 
@@ -130,17 +130,17 @@ function cidrToMask(cidr: number): number {
 function ipToNumber(ip: string): number {
   const parts = ip.trim().split('.')
   if (parts.length !== 4) {
-    throw new Error('Invalid IPv4 address')
+    throw new Error('Geçersiz IPv4 adresi')
   }
 
   const octets = parts.map((part) => {
     if (!/^\d+$/.test(part)) {
-      throw new Error('Invalid IPv4 address')
+      throw new Error('Geçersiz IPv4 adresi')
     }
 
     const value = Number(part)
     if (value < 0 || value > 255) {
-      throw new Error('IPv4 octets must be between 0 and 255')
+      throw new Error('IPv4 oktetleri 0 ile 255 arasında olmalıdır')
     }
 
     return value

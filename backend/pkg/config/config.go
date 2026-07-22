@@ -11,21 +11,39 @@ type Config struct {
 }
 
 type ServerConfig struct {
-	Host             string
-	Port             string
-	ReadTimeout      time.Duration
-	WriteTimeout     time.Duration
-	PortCheckTimeout time.Duration
+	Host                    string
+	Port                    string
+	ReadTimeout             time.Duration
+	WriteTimeout            time.Duration
+	PortCheckTimeout        time.Duration
+	NetworkScanTimeout      time.Duration
+	NetworkScanMaxHost      int
+	NetworkScanWorkers      int
+	SSLCheckTimeout         time.Duration
+	DNSCheckTimeout         time.Duration
+	WhoisTimeout            time.Duration
+	MyIPLookupTimeout       time.Duration
+	PacketCaptureMaxPackets int
+	SMTPFromAddress         string
 }
 
 func Load() Config {
 	return Config{
 		Server: ServerConfig{
-			Host:             getEnv("NETSCOPE_HOST", "0.0.0.0"),
-			Port:             getEnv("NETSCOPE_PORT", "8080"),
-			ReadTimeout:      10 * time.Second,
-			WriteTimeout:     10 * time.Second,
-			PortCheckTimeout: time.Duration(getEnvInt("NETSCOPE_PORT_CHECK_TIMEOUT_MS", 3000)) * time.Millisecond,
+			Host:                    getEnv("NETSCOPE_HOST", "0.0.0.0"),
+			Port:                    getEnv("NETSCOPE_PORT", "8081"),
+			ReadTimeout:             time.Duration(getEnvInt("NETSCOPE_READ_TIMEOUT_SECONDS", 10)) * time.Second,
+			WriteTimeout:            time.Duration(getEnvInt("NETSCOPE_WRITE_TIMEOUT_SECONDS", 120)) * time.Second,
+			PortCheckTimeout:        time.Duration(getEnvInt("NETSCOPE_PORT_CHECK_TIMEOUT_MS", 3000)) * time.Millisecond,
+			NetworkScanTimeout:      time.Duration(getEnvInt("NETSCOPE_NETWORK_SCAN_TIMEOUT_MS", 1000)) * time.Millisecond,
+			NetworkScanMaxHost:      getEnvInt("NETSCOPE_NETWORK_SCAN_MAX_HOSTS", 1024),
+			NetworkScanWorkers:      getEnvInt("NETSCOPE_NETWORK_SCAN_WORKERS", 50),
+			SSLCheckTimeout:         time.Duration(getEnvInt("NETSCOPE_SSL_CHECK_TIMEOUT_MS", 5000)) * time.Millisecond,
+			DNSCheckTimeout:         time.Duration(getEnvInt("NETSCOPE_DNS_CHECK_TIMEOUT_MS", 3000)) * time.Millisecond,
+			WhoisTimeout:            time.Duration(getEnvInt("NETSCOPE_WHOIS_TIMEOUT_MS", 5000)) * time.Millisecond,
+			MyIPLookupTimeout:       time.Duration(getEnvInt("NETSCOPE_MY_IP_LOOKUP_TIMEOUT_MS", 4000)) * time.Millisecond,
+			PacketCaptureMaxPackets: getEnvInt("NETSCOPE_PACKET_CAPTURE_MAX_PACKETS", 500),
+			SMTPFromAddress:         getEnv("SMTP_FROM", "mirza@macbookpro.local"),
 		},
 	}
 }

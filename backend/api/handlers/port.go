@@ -17,7 +17,7 @@ func NewPortHandler(portService service.IPortCheckService) PortHandler {
 func (h PortHandler) Check(c *fiber.Ctx) error {
 	var request viewmodel.PortCheckRequest
 	if err := c.BodyParser(&request); err != nil {
-		return fiber.NewError(fiber.StatusBadRequest, "invalid request body")
+		return fiber.NewError(fiber.StatusBadRequest, "geçersiz istek gövdesi")
 	}
 
 	if err := request.Validate(); err != nil {

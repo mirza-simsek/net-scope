@@ -1,0 +1,44 @@
+name: net-scope-prod
+
+services:
+  backend:
+    build:
+      context: ../backend
+      dockerfile: ../infra/backend.Dockerfile
+    restart: unless-stopped
+    network_mode: host
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    environment:
+      NETSCOPE_HOST: 0.0.0.0
+      NETSCOPE_PORT: ${NETSCOPE_PORT:-8090}
+      NETSCOPE_READ_TIMEOUT_SECONDS: ${NETSCOPE_READ_TIMEOUT_SECONDS:-10}
+      NETSCOPE_WRITE_TIMEOUT_SECONDS: ${NETSCOPE_WRITE_TIMEOUT_SECONDS:-120}
+      NETSCOPE_PORT_CHECK_TIMEOUT_MS: ${NETSCOPE_PORT_CHECK_TIMEOUT_MS:-3000}
+      NETSCOPE_NETWORK_SCAN_TIMEOUT_MS: ${NETSCOPE_NETWORK_SCAN_TIMEOUT_MS:-1000}
+      NETSCOPE_NETWORK_SCAN_MAX_HOSTS: ${NETSCOPE_NETWORK_SCAN_MAX_HOSTS:-1024}
+      NETSCOPE_NETWORK_SCAN_WORKERS: ${NETSCOPE_NETWORK_SCAN_WORKERS:-50}
+      NETSCOPE_SSL_CHECK_TIMEOUT_MS: ${NETSCOPE_SSL_CHECK_TIMEOUT_MS:-5000}
+      NETSCOPE_MY_IP_LOOKUP_TIMEOUT_MS: ${NETSCOPE_MY_IP_LOOKUP_TIMEOUT_MS:-4000}
+      NETSCOPE_PACKET_CAPTURE_MAX_PACKETS: ${NETSCOPE_PACKET_CAPTURE_MAX_PACKETS:-500}
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "-O", "/dev/null", "http://127.0.0.1:${NETSCOPE_PORT:-8090}/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: ../infra/frontend.Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://92.5.156.0:8090/api}
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-8091}:80"
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
